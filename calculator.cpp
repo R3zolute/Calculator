@@ -104,10 +104,6 @@ void Calculator::append_digit(int digit)
     {
         entered_number = entered_number * 10 + digit;
         display->setText(QString::number(entered_number));
-        if (is_operation_defined == true)
-        {
-            display->setText(QString::number(entered_number));
-        }
 
         is_answer_given = false;
         is_operation_defined = false;
