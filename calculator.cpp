@@ -10,7 +10,7 @@
 #include <qsizepolicy.h>
 #include <vector>
 
-Calculator::Calculator(QWidget* parent)
+Calculator::Calculator(QWidget* parent) : QWidget(parent)
 {
     setWindowTitle("Calculator");
     setMinimumSize(250, 400);
@@ -102,7 +102,7 @@ void Calculator::append_digit(int digit)
 {
     if (!is_answer_given)
     {
-        entered_number = (QString::number(entered_number) + QString::number(digit)).toDouble();
+        entered_number = entered_number * 10 + digit;
         display->setText(QString::number(entered_number));
         if (is_operation_defined == true)
         {
@@ -165,8 +165,8 @@ void Calculator::delete_digit()
 {
     if (QString::number(entered_number).length() > 1)
     {
-        display->setText(display->text().left
-            (display->text().length() - 1));
+        entered_number = QString::number(entered_number).left(QString::number(entered_number).size() - 1).toDouble();
+        display->setText(QString::number(entered_number));
     }
     else
     {
