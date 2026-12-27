@@ -13,7 +13,7 @@ public:
     explicit Calculator(QWidget* parent = nullptr);
 private:
     QLineEdit* display;
-    double entered_number;
+    QString entered_number;
     double memorized_number;
     QChar operation;
     bool is_operation_defined;  //If operation is defined, we'll clear the display.
@@ -22,7 +22,7 @@ private:
 
     void draw_interface();
     void operate(QChar operation);
-    void append_digit(int digit);
+    void append_digit(QChar digit);
     void delete_digit();
     void equalize();
     void clear_buffer();

@@ -31,7 +31,7 @@ void Calculator::draw_interface()
         '7', '8', '9', '+',
         '4', '5', '6', '-',
         '1', '2', '3', '=',
-        'C', '0'
+        'C', '0', '.'
     };
 
     QPushButton* button;
@@ -49,7 +49,6 @@ void Calculator::draw_interface()
                 delete_digit();
             });
         }
-
         else if (keyboard[i] == '+' || keyboard[i] == '-')
         {
             row = i / 6 + 1;  column = 4;
@@ -58,7 +57,6 @@ void Calculator::draw_interface()
                 operate(chosen_operation);
             });
         }
-
         else if (keyboard[i] == '=')
         {
             row = 3;  column = 4;
@@ -67,7 +65,6 @@ void Calculator::draw_interface()
                 equalize();
             });
         }
-
         else if (keyboard[i] == 'C')
         {
             row = 4;  column = 0;
@@ -76,12 +73,15 @@ void Calculator::draw_interface()
                 clear_buffer();
             });
         }
-
         else
         {
             if (keyboard[i] == '0')
             {
                 row = 4;  column = 1;
+            }
+            else if (keyboard[i] == '.')
+            {
+                row = 4;  column = 2;
             }
             else
             {
@@ -89,7 +89,7 @@ void Calculator::draw_interface()
             }
             QObject::connect(button, &QPushButton::clicked, this, [this, digit = keyboard[i]]()
             {
-                append_digit(digit.digitValue());
+                append_digit(digit);
             });
         }
 
