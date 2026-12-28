@@ -1,5 +1,0 @@
-/home/ivan/Calculator/build-release/CMakeFiles/Calculator.dir
-/home/ivan/Calculator/build-release/CMakeFiles/edit_cache.dir
-/home/ivan/Calculator/build-release/CMakeFiles/rebuild_cache.dir
-/home/ivan/Calculator/build-release/CMakeFiles/Calculator_autogen_timestamp_deps.dir
-/home/ivan/Calculator/build-release/CMakeFiles/Calculator_autogen.dir

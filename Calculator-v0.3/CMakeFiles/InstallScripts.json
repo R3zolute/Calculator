@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/ivan/Calculator/build-release/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
