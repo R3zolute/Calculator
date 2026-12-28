@@ -14,8 +14,8 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
 set(PROJECT_SOURCES
   main.cpp
-  calculator.h
-  calculator.cpp
+  calculator/calculator.h
+  calculator/calculator.cpp
 )
 
 qt_add_executable(Calculator
