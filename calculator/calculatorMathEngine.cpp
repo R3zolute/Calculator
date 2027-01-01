@@ -1,5 +1,5 @@
 #include "calculator.h"
-#include <iostream>
+#include <qobject.h>
 
 void Calculator::append_digit(QChar digit)
 {
@@ -9,79 +9,55 @@ void Calculator::append_digit(QChar digit)
         display->setText(entered_number);
 
         is_answer_given = false;
-        is_operation_defined = false;
-        std::cout << memorized_number << " " << entered_number.toDouble() << std::endl;
+        is_operator_defined = false;
     }
 }
 
-void Calculator::operate(QChar chosen_operation)
+int insert_position = 0;
+int max_operator_priority = -1;
+void Calculator::operate(QChar chosen_operator)
 {
-    if (!is_answer_given)
+    problem_stack.insert(problem_stack.begin() + insert_position, entered_number);
+    insert_position++;
+    max_operator_priority = std::max(max_operator_priority, define_operator_priority(chosen_operator));
+    if (max_operator_priority > define_operator_priority(chosen_operator))
     {
-        if (operation == '+')
-        {
-            memorized_number += entered_number.toDouble();
-        }
-        else if (operation == '-')
-        {
-            memorized_number -= entered_number.toDouble();
-        }
-    }
-    else
-    {
-        memorized_number = answer;
+        problem_stack.erase(problem_stack.begin() + insert_position);
+        insert_position = problem_stack.size();
+        problem_stack.insert(problem_stack.begin(), chosen_operator);
     }
 
-    entered_number = "";
-    std::cout << memorized_number << " " << entered_number.toDouble() << std::endl;
-    operation = chosen_operation;
     is_answer_given = false;
-    is_operation_defined = true;
+    is_operator_defined = true;
 }
 
-void Calculator::equalize()
+QString Calculator::equalize()
 {
-    if (!is_answer_given)
-    {
-        if (operation == '+')
-        {
-            answer = memorized_number + entered_number.toDouble();
-        }
-        else if (operation == '-')
-        {
-            answer = memorized_number - entered_number.toDouble();
-        }
-        std::cout << memorized_number << " " << entered_number.toDouble() << std::endl;
-        std::cout << answer << std::endl;
-        display->setText(QString::number(answer));
-        entered_number = QString::number(answer);
-        is_answer_given = true;
-        is_operation_defined = true;
-    }
+
 }
 
 void Calculator::clear_buffer()
 {
-    entered_number = "";
-    memorized_number = 0.0;
-    operation = '+';
-    is_operation_defined = false;  //If operation is defined, we'll clear the display.
-    answer = 0.0;
-    is_answer_given = false;
-    display->setText(entered_number);
+
 }
 
 void Calculator::delete_digit()
 {
-    if (entered_number.length() > 1)
+
+}
+
+int Calculator::define_operator_priority(QChar operation)
+{
+    if (operation == "+" || operation == "-")
     {
-        entered_number = entered_number.left(entered_number.size() - 1);
-        display->setText(entered_number);
+        return 1;
+    }
+    else if (operation == "*" || operation == "/")
+    {
+        return 2;
     }
     else
     {
-        entered_number = "";
-        display->setText(entered_number);
+        return -1;
     }
-    std::cout << memorized_number << " " << entered_number.toDouble() << std::endl;
 }

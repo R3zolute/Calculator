@@ -5,6 +5,7 @@
 #include <QChar>
 #include <QWidget>
 #include <qtmetamacros.h>
+#include <vector>
 
 class Calculator : public QWidget
 {
@@ -14,16 +15,17 @@ public:
 private:
     QLineEdit* display;
     QString entered_number;
-    double memorized_number;
+    std::vector<QString> problem_stack;
     QChar operation;
-    bool is_operation_defined;  //If operation is defined, we'll clear the display.
+    bool is_operator_defined;  //If operation is defined, we'll clear the display.
     double answer;
     bool is_answer_given;
 
     void draw_interface();
-    void operate(QChar operation);
     void append_digit(QChar digit);
+    void operate(QChar operation);
+    QString equalize();
     void delete_digit();
-    void equalize();
     void clear_buffer();
+    int define_operator_priority(QChar operation);
 };
